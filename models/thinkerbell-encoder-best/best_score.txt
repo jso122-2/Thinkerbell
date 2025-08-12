@@ -1,0 +1,4 @@
+Best Recall@5: 0.6400
+Accuracy at best Recall@5: 0.1600
+Epoch: 2
+Steps: 25
