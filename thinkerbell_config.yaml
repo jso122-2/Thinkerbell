@@ -1,0 +1,46 @@
+# ThinkerBell Pipeline Configuration
+# ===================================
+
+# Core generation settings
+samples_target: 5000          # Total number of samples to generate
+batch_size: 100               # Samples per batch
+output_dir: "./thinkerbell_output"  # Output directory path
+
+# Model configuration
+embed_model: "sentence-transformers/all-MiniLM-L6-v2"  # Embedding model
+tokenizer_model: "sentence-transformers/all-MiniLM-L6-v2"  # Tokenizer model (should match embed_model)
+coherence_threshold: 0.4      # Minimum coherence score for acceptance
+
+# Input data paths
+templates_dir: "./Thinkerbell_template_pipeline/thinkerbell/data"  # Template files directory
+style_profiles_dir: "./style_profiles"  # Style profiles directory
+
+# Processing configuration
+max_retries: 3                # Maximum retries per operation
+chunk_max_tokens: 512         # Maximum tokens per text chunk
+chunk_overlap: 50             # Token overlap between chunks
+parallel_workers: 4           # Number of parallel processing workers
+
+# Quality control settings
+min_text_length: 100          # Minimum text length (characters)
+max_text_length: 5000         # Maximum text length (characters)
+validation_strict: false     # Enable strict validation mode
+
+# System settings
+offline_mode: false           # Force offline operation (no downloads)
+log_level: "INFO"             # Logging level (DEBUG, INFO, WARNING, ERROR)
+save_diagnostics: true       # Save diagnostic information
+save_intermediate: true      # Save intermediate files and checkpoints
+
+# Advanced options
+ood_ratio: 0.2               # Out-of-distribution sample ratio
+enable_monitoring: true      # Enable progress monitoring
+checkpoint_interval: 500    # Save checkpoint every N samples
+
+# Performance tuning
+# Adjust these based on your system capabilities
+# Lower values = less memory usage, slower processing
+# Higher values = more memory usage, faster processing
+memory_efficient_mode: false  # Use memory-efficient processing
+cache_embeddings: true       # Cache computed embeddings
+preload_models: true         # Preload models at startup 

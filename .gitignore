@@ -1,0 +1,7 @@
+"models/" 
+"hf_cache/" 
+"synthetic_dataset/" 
+"thinkerbell_output/" 
+"*.faiss" 
+"*.pkl" 
+"*.bin" 
